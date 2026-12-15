@@ -7,3 +7,6 @@ coverage/
 *.log
 .local/
 cookies.txt
+*.afb
+test-results/
+playwright-report/

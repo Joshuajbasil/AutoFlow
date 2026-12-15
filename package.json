@@ -2,8 +2,11 @@
   "name": "autoflow",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["client", "server"],
-  "scripts": {
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": { "e2e":"playwright test",
     "dev": "concurrently -k -n api,web -c blue,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
     "test": "npm run test -w server && npm run test -w client",
@@ -11,6 +14,11 @@
     "db:dev": "npm run db:dev -w server",
     "start": "npm run start -w server"
   },
-  "devDependencies": {"concurrently": "^9.2.1"},
-  "engines": {"node": ">=22.12"}
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
 }

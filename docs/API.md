@@ -1,4 +1,19 @@
-# AutoFlow API — Milestone 1
+# AutoFlow API
+
+## Local pilot endpoints
+
+All paths have the /api prefix. See [pilot guide](MILESTONE-4.md) for usage.
+
+- POST /auth/onboard accepts registration fields plus workshopName and timezone. POST /auth/request-reset and /auth/request-verify accept email and workshopSlug. POST /auth/reset accepts token and password. POST /auth/verify accepts token.
+- GET /overview returns role-specific dashboard totals. GET /search?q=term accepts 2–60 characters. PATCH /preferences accepts alerts as a boolean.
+- Administrators use GET /reports?start=YYYY-MM-DD&end=YYYY-MM-DD, GET /audit and POST /invoices/:id/reconcile with an empty JSON object.
+- PATCH /operations/settings accepts opening, closing and capacity plus optional name, accent, laborRate in cents, taxBps, terms in days, footer and registrationEnabled.
+
+## Account endpoints
+
+See [Milestone 3](MILESTONE-3.md) for repair workflow, inventory, billing and notification endpoints.
+
+See [Milestone 2 operations](MILESTONE-2.md) for customer, vehicle, appointment and repair endpoints.
 
 Base URL: `http://localhost:4000/api` (browser clients use Vite's `/api` proxy).
 
@@ -31,4 +46,4 @@ curl -c cookies.txt -H "Content-Type: application/json" -H "X-AutoFlow-Client: w
 curl -b cookies.txt http://localhost:4000/api/dashboard
 ```
 
-Do not commit the cookie jar. No Stripe, operational repair, or payment endpoints are shipped in Milestone 1.
+Do not commit the cookie jar.

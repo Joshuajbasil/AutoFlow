@@ -1,3 +1,11 @@
+*:focus-visible {outline: 3px solid #5288ff;outline-offset: 3px}
+main .MuiTypography-root {overflow-wrap:anywhere}
+main form .MuiButton-root {flex-shrink:0;overflow-wrap:normal}
+@media(max-width:599px){
+ body .MuiDialog-paper{margin:12px;width:calc(100% - 24px)}
+ body .MuiDialogContent-root{padding:16px}
+ body .MuiTableContainer-root{overflow-x:auto}
+}
 body { margin: 0; -webkit-font-smoothing: antialiased; }
 ::selection { background: #cbdcff; }
 button, a { -webkit-tap-highlight-color: transparent; }

@@ -2,15 +2,19 @@
 
 An automotive workshop management application built with React, Vite, JavaScript, MUI, React Router, Axios, Express and MongoDB/Mongoose.
 
-**Milestone 1 — Foundation is implemented.** This repository has a real persistent backend and connected frontend. It is not yet the complete five-milestone product: vehicle records, scheduling, repairs, estimates, invoices, Stripe, inventory, notifications and financial reporting will be implemented in subsequent milestones.
+**Milestone 4 is available locally.** See the [pilot guide](docs/MILESTONE-4.md) for reports, settings, account recovery, browser tests and backups.
+
+**Milestone 3** adds diagnostics, estimate approvals, inventory, invoicing, payments, notifications and pickup. See [the repair and Stripe guide](docs/MILESTONE-3.md) and [workshop intake](docs/MILESTONE-2.md).
 
 ## What works now
+
+- Customer records, vehicles, day/week/month appointments, workshop scheduling limits, check-in, assignments and repair history.
 
 - Workshop-scoped accounts, bcrypt password hashing, JWT cookie sessions and server-side session revocation.
 - Customer signup using a workshop code; owner-managed technician accounts.
 - Role-aware responsive navigation and protected routes for administrators, technicians and customers.
 - Administrator account search, role/access filters, sorting, pagination, and activation/deactivation with confirmation.
-- Database-backed overview with account counts and recent registrations; personal dashboards never expose other customers.
+- Database-backed operational overview with visits, repairs and activity; personal dashboards never expose other customers.
 - Personal profile editing and password changes.
 - Strict request validation, tenant isolation, rate limiting, Helmet, CORS, CSRF request checks, centralized errors, loading/error/empty states.
 - Idempotent demo seed and backend integration tests using a disposable actual MongoDB server.
@@ -18,7 +22,7 @@ An automotive workshop management application built with React, Vite, JavaScript
 ## Requirements
 
 - Node.js 22.12+ and npm 10+.
-- MongoDB 7+ locally or a MongoDB Atlas connection. M1 works with standalone MongoDB; future transactional scheduling, inventory and payments will require a replica set.
+- MongoDB 7+ replica set or Atlas. Standalone servers cannot perform intake writes. The included development helper starts a single-node replica set.
 - Access to npm for dependency installation. The first backend test run downloads a MongoDB binary via mongodb-memory-server; it does not use or modify your application database.
 
 ## Setup
@@ -58,7 +62,7 @@ Workshop code: **autoflow-demo**. All newly seeded accounts use your **SEED_PASS
 | Additional technician | casey@autoflow.demo |
 | Additional customer | sam@autoflow.demo |
 
-Seed inserts missing records without deleting data or resetting existing passwords. It is disabled in production. Customer profiles are created by seed; self-registered customer CRM extensions are safely initialized on profile reads. Workshop/owner provisioning is currently a trusted seed/deployment operation; there is no public owner signup.
+Seed inserts missing records without deleting data or resetting existing passwords. It is disabled in production. Customer profiles are created by seed; self-registered customer CRM extensions are safely initialized on profile reads. Select Create a workshop on the login screen for a separate owner account.
 
 ## Verify
 
@@ -83,13 +87,13 @@ Manual flow: sign in as owner → add technician → search/filter the directory
 | TRUST_PROXY | 0 by default; 1 only behind one trusted proxy |
 | SEED_PASSWORD | Development seed password; required only by seed |
 
-No client-side secret variables are needed. Stripe configuration will be added with the working payment integration in Milestone 4.
+Optional server-only STRIPE_SECRET_KEY and STRIPE_WEBHOOK_SECRET enable test checkout. See the guide above.
 
 ## Build and deployment boundary
 
 `npm run build` emits `client/dist`. `npm start` starts the API and requires reachable MongoDB/configuration. Serve `client/dist` through a static host with SPA history fallback, and reverse proxy `/api` to Express on the **same HTTPS origin**. Production requires NODE_ENV=production and an HTTPS CLIENT_ORIGIN; cookies become Secure. Run `npm run db:indexes -w server` against the configured database before deploying (automatic index creation is disabled in production). This adds declared indexes without dropping existing ones. Do not deploy the demo seed or expose the development servers publicly.
 
-This milestone is not a production-readiness certification. Before a public rollout complete the remaining product workflows, password recovery/verification, operational logging, backups/restore testing, shared rate-limit storage for multiple API instances and deployment security review. Sessions expire after eight hours; sign in again. Logout signs out all sessions for that account.
+The pilot remains local. See the pilot guide for SMTP, backup and verification requirements before any rollout.
 
 ## Structure
 
@@ -105,9 +109,8 @@ docs/API.md            implemented API contract
 ## Milestones
 
 1. **Foundation:** identity, MongoDB, permissions, account management and layouts.
-2. **Core workshop management:** customers, vehicles, capacity-safe appointments and repair orders.
-3. **Full service workflow:** diagnostics, estimates/approval, assignments, repair timeline and pickup.
-4. **Business operations:** invoices, verified Stripe webhooks, idempotent stock movements and notifications.
-5. **Polish and testing:** database-backed operational reporting with Recharts, complete workflow coverage and deployment hardening.
+2. **Workshop intake (implemented)** covers customers, vehicles, scheduling, check-in and assigned repair orders.
+3. **Repair and business operations** include diagnostics, approvals, tracking, pickup, invoices, payments, inventory and notifications.
+4. **Local pilot** includes reports, workshop settings, account recovery and automated release checks. Hosting is deferred.
 
 See [architecture](docs/ARCHITECTURE.md) and [API reference](docs/API.md).

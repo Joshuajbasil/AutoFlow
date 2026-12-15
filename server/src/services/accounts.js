@@ -12,6 +12,6 @@ export async function ensureCustomerProfile(user) {
   return CustomerProfile.findOneAndUpdate(
     { workshop: user.workshop, user: user._id },
     { $setOnInsert: { address: '', preferences: { emailUpdates: false } } },
-    { upsert: true, new: true, runValidators: true },
+    { upsert: true, returnDocument: 'after', runValidators: true },
   );
 }

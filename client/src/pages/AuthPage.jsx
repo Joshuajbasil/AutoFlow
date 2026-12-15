@@ -39,6 +39,7 @@ export default function AuthPage({ register = false }) {
         <TextField label="Password" name="password" type={visible ? 'text' : 'password'} required autoComplete={register ? 'new-password' : 'current-password'} helperText={register ? 'At least 12 characters; maximum 72 UTF-8 bytes.' : undefined} slotProps={{ htmlInput: { minLength: register ? 12 : 1, maxLength: 72 }, input: { endAdornment: <InputAdornment position="end"><IconButton aria-label={visible ? 'Hide password' : 'Show password'} onClick={() => setVisible(!visible)} edge="end">{visible ? <VisibilityOff /> : <Visibility />}</IconButton></InputAdornment> } }} />
         <Button type="submit" variant="contained" size="large" disabled={busy} endIcon={<ArrowForward />}>{busy ? 'Please wait…' : register ? 'Create account' : 'Sign in'}</Button>
       </Stack>
+      {!register&&<Stack mt={2} gap={1}><Link component={RouterLink} to="/access/request-reset">Forgot password?</Link><Link component={RouterLink} to="/access/request-verify">Send verification email</Link><Link component={RouterLink} to="/access/onboard">Create a workshop</Link></Stack>}
       <Typography variant="body2" color="text.secondary" mt={3}>{register ? 'Already have an account? ' : 'New to your workshop? '}<Link component={RouterLink} to={register ? '/login' : '/register'}>{register ? 'Sign in' : 'Create an account'}</Link></Typography>
     </Paper><Typography variant="caption" color="text.secondary" mt={3}>Need access? Contact your workshop administrator.</Typography></Stack>
   </Box>;

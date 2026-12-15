@@ -1,3 +1,8 @@
+import {store} from '../services/platform.js'
+import {access} from './access.js'
+import {platform} from './platform.js'
+import {businessRouter} from './business.js'
+import { ops } from './operations.js'
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import { rateLimit } from 'express-rate-limit';
@@ -11,11 +16,14 @@ import { HttpError } from '../utils/errors.js';
 export function apiRouter(config) {
   const router = Router();
   const auth = authController(config);
-  const sensitive = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { message: 'Too many attempts. Please try again in 15 minutes.' } } });
-  router.get('/health', (req, res) => { const ready = mongoose.connection.readyState === 1; res.status(ready ? 200 : 503).json({ status: ready ? 'ok' : 'unavailable' }); });
+  const sensitive = rateLimit({ ...store(config,'auth'),windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { message: 'Too many attempts. Please try again in 15 minutes.' } } });
   router.post('/auth/register', sensitive, validate(registerSchema), auth.register);
   router.post('/auth/login', sensitive, validate(loginSchema), auth.login);
+  router.use(access(config,sensitive))
   router.use(authenticate(config));
+  router.use(platform(config))
+  router.use(ops);
+  router.use(businessRouter(config));
   router.get('/auth/me', auth.me);
   router.post('/auth/logout', auth.logout);
   router.patch('/auth/profile', validate(profileSchema), auth.updateProfile);
@@ -57,7 +65,7 @@ export function apiRouter(config) {
   });
   router.patch('/users/:id/active', authorize('admin'), validate(activeSchema), async (req, res) => {
     if (!mongoose.isValidObjectId(req.params.id)) throw new HttpError(404, 'Account not found.');
-    const user = await User.findOneAndUpdate({ _id: req.params.id, workshop: req.workshopId, role: { $in: ['technician', 'customer'] } }, { $set: { active: req.validated.active }, $inc: { tokenVersion: 1 } }, { new: true, runValidators: true });
+    const user = await User.findOneAndUpdate({ _id: req.params.id, workshop: req.workshopId, role: { $in: ['technician', 'customer'] } }, { $set: { active: req.validated.active }, $inc: { tokenVersion: 1 } }, { returnDocument: 'after', runValidators: true });
     if (!user) throw new HttpError(404, 'Account not found or cannot be modified.');
     res.json({ user: publicUser(user) });
   });
