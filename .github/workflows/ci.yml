@@ -17,4 +17,11 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      - name: Run browser tests
+        run: E2E_PASSWORD="$(openssl rand -hex 24)" npm run e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-failures
+          path: test-results/**/test-failed-*.png
+          retention-days: 5

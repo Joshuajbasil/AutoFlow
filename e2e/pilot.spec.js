@@ -18,14 +18,28 @@ for (const [role, width] of [
     await page.getByLabel(/Workshop code/).fill("autoflow-demo");
     await page.getByLabel(/Email address/).fill(role + "@autoflow.demo");
     await page.getByLabel(/^Password/).fill(process.env.E2E_PASSWORD);
-    await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(
-      page
-        .getByRole("heading", {
-          name: /Workshop overview|My garage|My workday/i,
-        })
-        .first(),
-    ).toBeVisible();
+    page.on("response", (response) => {
+      const path = new URL(response.url()).pathname;
+      if (path.startsWith("/api/") && response.status() >= 400)
+        console.error(response.request().method(), path, response.status());
+    });
+    page.on("pageerror", (error) => console.error(error.message));
+    const [login] = await Promise.all([
+      page.waitForResponse(
+        (r) => r.request().method() === "POST" &&
+          new URL(r.url()).pathname === "/api/auth/login",
+        { timeout: 15000 },
+      ),
+      page.getByRole("button", { name: "Sign in" }).click(),
+    ]);
+    expect(login.status(), role + " login").toBe(200);
+    const headings = {
+      owner: "Workshop overview",
+      customer: "My garage",
+      tech: "My workday",
+    };
+    await expect(page.getByRole("heading", { name: headings[role] }).first())
+      .toBeVisible({ timeout: 15000 });
     await expect(page.getByText(/unread/).first()).toBeVisible();
     await page.screenshot({ path: info.outputPath("home.png") });
     expect(
