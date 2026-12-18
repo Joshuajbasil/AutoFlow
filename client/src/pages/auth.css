@@ -1,0 +1,26 @@
+.auth-screen{min-height:100dvh;display:grid;grid-template-columns:52% 48%;background:white}
+.auth-brand{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(32px,4vw,78px);color:white;background:radial-gradient(ellipse at 60% 69%,#173c76,transparent 57%),linear-gradient(145deg,#081324,#0d2243);overflow:hidden}
+.auth-mark{display:flex;align-items:center;gap:12px;font-size:25px;letter-spacing:-1px;font-weight:750}
+.auth-intro{margin:64px 0 28px}
+.auth-intro h2{font-size:clamp(38px,4.1vw,80px);line-height:1.06;letter-spacing:-.052em;margin:0 0 22px;font-weight:700}
+.auth-intro h2 span{color:#87b6ff}
+.auth-intro p{color:#c0cfe7;font-size:clamp(16px,1.18vw,21px);line-height:1.65;max-width:26em;margin:0}
+.coupe{display:block;width:114%;margin:5% -7% 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 95%,transparent)}
+.auth-caption{display:flex;gap:14px;align-items:center;font:11px monospace;text-transform:uppercase;letter-spacing:2px;color:#a5bde1}
+.auth-caption:before{content:'';width:32px;height:2px;background:#548cff}
+.auth-form{align-self:center;justify-self:center;width:min(410px,80%);padding:56px 0}
+.auth-form .MuiOutlinedInput-root{border-radius:9px;height:52px}
+.auth-form .MuiButton-root{min-height:50px}
+.auth-form a{font-weight:600;text-decoration:none;color:#2159cd}
+.auth-form a:hover{text-decoration:underline}
+.auth-form .MuiFormHelperText-root{margin:6px 0 0}
+.auth-form .MuiInputLabel-root:not(.MuiInputLabel-shrink){transform:translate(14px,14px)}
+.auth-links{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:20px}
+.auth-bottom{margin-top:32px;padding-top:24px;border-top:1px solid #e2e8f0;color:#586981;font-size:14px;line-height:2}
+@media(max-width:899px){
+.auth-screen{display:block}
+.auth-intro,.auth-caption{display:none}
+.auth-brand{padding:22px 6%}
+.auth-form{margin:auto;width:min(410px,88%);padding:40px 0}
+.auth-links{gap:10px}
+}

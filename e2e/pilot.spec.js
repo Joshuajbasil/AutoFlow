@@ -9,6 +9,12 @@ for (const [role, width] of [
     page.on("pageerror", (e) => errors.push(e.message));
     await page.setViewportSize({ width, height: 920 });
     await page.goto("/");
+    await page.getByLabel(/Workshop code/).waitFor();
+    await page.screenshot({path:info.outputPath("signin.png")});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+    await page.getByText("Create an account").click();
+    await expect(page.getByLabel(/Full name/)).toBeVisible();
+    await page.getByRole("link",{name:"Sign in"}).click();
     await page.getByLabel(/Workshop code/).fill("autoflow-demo");
     await page.getByLabel(/Email address/).fill(role + "@autoflow.demo");
     await page.getByLabel(/^Password/).fill(process.env.E2E_PASSWORD);
