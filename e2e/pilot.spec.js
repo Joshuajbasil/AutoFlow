@@ -15,9 +15,13 @@ for (const [role, width] of [
     await page.getByText("Create an account").click();
     await expect(page.getByLabel(/Full name/)).toBeVisible();
     await page.getByRole("link",{name:"Sign in"}).click();
-    await page.getByLabel(/Workshop code/).fill("autoflow-demo");
+    // Both forms have a workshop code. Wait for React to mount the login form.
+    await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+    const workshop = page.getByLabel(/Workshop code/);
+    await workshop.fill("autoflow-demo");
     await page.getByLabel(/Email address/).fill(role + "@autoflow.demo");
     await page.getByLabel(/^Password/).fill(process.env.E2E_PASSWORD);
+    await expect(workshop).toHaveValue("autoflow-demo");
     page.on("response", (response) => {
       const path = new URL(response.url()).pathname;
       if (path.startsWith("/api/") && response.status() >= 400)
